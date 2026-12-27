@@ -1,5 +1,5 @@
-from datetime import datetime
 from django.shortcuts import render
+from datetime import datetime
 
 class Cart:
     def __init__(self, request):
@@ -24,14 +24,9 @@ class Cart:
             self.save()
 
 def cartItems(request):
-    # cart = Cart(request)
-    # items = []
-    # for product_id, quantity in cart.cart.items():
-    #     items.append({'product_id': product_id, 'quantity': quantity})
-    # return items
-    cartItemsObj = {
-        {id: 1, 'name': 'Product 1', 'quantity': 2},
-        {id: 2, 'name': 'Product 2', 'quantity': 1},
-        {id: 3, 'name': 'Product 3', 'quantity': 3}
-    }
-    return render(request, 'cart_items.html', {'cartItems': cartItemsObj}, {'title': 'Cart Items'})
+    cart_items = [
+        {'id': 1, 'name': 'Product 1', 'quantity': 2, 'price': 10.99, 'created_at': datetime.now()},
+        {'id': 2, 'name': 'Product 2', 'quantity': 1, 'price': 20.99, 'created_at': datetime.now()},
+        {'id': 3, 'name': 'Product 3', 'quantity': 3, 'price': 15.99, 'created_at': datetime.now()},
+    ]
+    return render(request, 'cart_items.html', {'cart_items': cart_items})

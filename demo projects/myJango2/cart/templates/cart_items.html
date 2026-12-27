@@ -6,9 +6,11 @@
     <div>
         <h1>Cart Items</h1>
         <ul>
-            {% comment %} {% for item in cart_items %}
-                <li>{{ item.product.name }} - Quantity: {{ item.quantity }}</li>
-            {% endfor %} {% endcomment %}
+            {% for item in cart_items %}
+                <li>{{ item.name }} - Quantity: {{ item.quantity }} - Price: ${{ item.price|floatformat:2 }} - Created At: {{ item.created_at }}</li>
+            {% empty %}
+                <li>Your cart is empty.</li>
+            {% endfor %}
         </ul>
     </div>
 {% endblock %}
