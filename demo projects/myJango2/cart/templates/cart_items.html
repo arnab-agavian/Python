@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %} Cart Items {% endblock %}
+
+{% block content %}
+    <div>
+        <h1>Cart Items</h1>
+        <ul>
+            {% comment %} {% for item in cart_items %}
+                <li>{{ item.product.name }} - Quantity: {{ item.quantity }}</li>
+            {% endfor %} {% endcomment %}
+        </ul>
+    </div>
+{% endblock %}

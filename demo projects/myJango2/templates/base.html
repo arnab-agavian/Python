@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home page</title>
+    <title>{% block title %} Home page {% endblock %}</title>
 </head>
 <body>
+    {% block content %}
     <div>
         <h1>Welcome to the Home Page</h1>
         <p>This is a simple home page for the Django project.</p>
     </div>
+    {% endblock %}
 </body>
 </html>
