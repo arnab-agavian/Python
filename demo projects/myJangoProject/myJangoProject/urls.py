@@ -18,12 +18,14 @@ from django.contrib import admin
 from django.urls import path, include
 # from blog import views
 # from blog.views import home
+from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     # path('blog/', views.home, name='home'),
     # path('about/', views.about, name='about'),
-    path('', include('home.urls')),
+    # path('', include('home.urls')),
+    path('home/', views.home, name='home'),
     path('blog/', include('blog.urls')),
     path('shop/', include('shop.urls')),
 ]
